@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Product_CRUD.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+    var ErrorMsg = ViewBag.ErrorMessage;
+}
+
+<h1 class="mb-3">Categories</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Create New Category</a>
+</p>
+
+@if (!string.IsNullOrEmpty(ErrorMsg))
+{
+    <div class="alert alert-danger">@ErrorMsg</div>
+}
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>CategoryId</th>
+            <th>CategoryName</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CategoryId</td>
+                <td>@c.CategoryName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@c.CategoryId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@c.CategoryId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

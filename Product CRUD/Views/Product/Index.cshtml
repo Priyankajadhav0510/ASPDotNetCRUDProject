@@ -1,0 +1,63 @@
+﻿@model IEnumerable<Product_CRUD.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+    var pages = (int)ViewBag.Page;
+    var pageSize = ViewBag.PageSize;
+    var totalCount = ViewBag.TotalCount;
+    var totalPages = ViewBag.TotalPages;
+}
+
+<h1 class="mb-3">Products</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Create New Product</a>
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ProductId</th>
+            <th>ProductName</th>
+            <th>CategoryId</th>
+            <th>CategoryName</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.ProductId</td>
+                <td>@p.ProductName</td>
+                <td>@p.CategoryId</td>
+                <td>@p.Category?.CategoryName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.ProductId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@p.ProductId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <div>
+        <span>Total Records: @totalCount | Page @pages of @totalPages</span>
+    </div>
+    <nav>
+        <ul class="pagination mb-0">
+            <li class="page-item @(pages <= 1 ? "disabled" : "")">
+                <a class="page-link" href="@Url.Action("Index", new { page = pages - 1, pageSize = pageSize })">Previous</a>
+            </li>
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == pages ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("Index", new { page = i, pageSize = pageSize })">@i</a>
+                </li>
+            }
+            <li class="page-item @(pages >= totalPages ? "disabled" : "")">
+                <a class="page-link" href="@Url.Action("Index", new { page = pages + 1, pageSize = pageSize })">Next</a>
+            </li>
+        </ul>
+    </nav>
+</div>

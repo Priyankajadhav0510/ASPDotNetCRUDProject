@@ -1,0 +1,39 @@
+﻿@model Product_CRUD.Models.Product
+
+@{
+    ViewData["Title"] = "Add Product";
+    var categories = ViewBag.Categories;
+}
+
+<h3 class="mb-3">Add Product</h3>
+<hr />
+
+<div class="col-md-6">
+    <form asp-action="Create" method="post">
+        <div class="form-group mb-3">
+            <label asp-for="ProductName" class="form-label">Product Name</label>
+            <input asp-for="ProductName" class="form-control" />
+            <span asp-validation-for="ProductName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="form-label">Category</label>
+            <select asp-for="CategoryId"
+                    asp-items="@(new SelectList(categories, "CategoryId", "CategoryName"))"
+                    class="form-control">
+                <option value="">-- Select Category --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <input type="submit" value="Add Product" class="btn btn-primary" />
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+    {
+        <p class="text-danger mt-3">@ViewBag.ErrorMessage</p>
+    }
+</div>
